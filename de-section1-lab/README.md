@@ -1,0 +1,11 @@
+- Source URL: https://raw.githubusercontent.com/mwaskom/seaborn-data/master/tips.csv
+- Ingest (bronze): raw CSV stored at data/bronze/tips_raw.csv
+- Transformations (silver):
+  - Standardized column names (lowercase, underscores)
+  - Derived column: tip_pct = tip / total_bill (rounded)
+  - Added synthetic visit_datetime (hourly starting 2024-01-01)
+  - Cast sex, smoker, day, time to categorical dtype
+- Silver storage: data/silver/tips_clean.parquet (Parquet = columnar, compressed, efficient for analytics)
+- Gold aggregation: data/gold/tips_summary.parquet contains avg_tip_pct, total_revenue, rows grouped by sex/smoker/day
+- Validation: Pandera checks ensure totals >=0, tip_pct in [0,1], size >=1, visit_datetime is datetime
+- Insight: (example) Day X shows the highest avg_tip_pct, suggesting better tipping behavior on that day

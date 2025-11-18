@@ -1,0 +1,1 @@
+Mini e-commerce database project using SQLite and MongoDB. Includes SQL tables, NoSQL documents, sample inserts, queries, aggregation, and schema design.
